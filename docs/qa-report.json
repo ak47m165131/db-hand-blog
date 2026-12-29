@@ -181,7 +181,7 @@
       "hiddenOverflow": [],
       "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n\n404\n\n走错了一点路\n\n这一页，\n还没写出来。\n\n你访问的地址不存在，或者它已经搬走了。不如从首页重新开始。\n\n回到首页\n读读文章\n\nThis page do",
       "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        "console: Failed to load resource: the server responded with a status of 404 ()"
       ]
     },
     {
@@ -223,7 +223,7 @@
       "overflowX": false,
       "brokenImages": [],
       "hiddenOverflow": [],
-      "bodyText": "User-agent: *\nAllow: /\n\nSitemap: https://db-hand-blog.vercel.app/sitemap-index.xml\n",
+      "bodyText": "User-agent: *\nAllow: /\n\nSitemap: https://dbhds.cc.cd/sitemap-index.xml\n",
       "errors": []
     },
     {
@@ -339,18 +339,18 @@
       "hiddenOverflow": [],
       "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n\n404\n\n走错了一点路\n\n这一页，\n还没写出来。\n\n你访问的地址不存在，或者它已经搬走了。不如从首页重新开始。\n\n回到首页\n读读文章\n\nThis page does not exist. Go to",
       "errors": [
-        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        "console: Failed to load resource: the server responded with a status of 404 ()"
       ]
     }
   ],
   "interactions": {
     "homeLanguageSwitch": {
-      "url": "http://127.0.0.1:4321/en/",
+      "url": "https://dbhds.cc.cd/en/",
       "lang": "en",
       "h1": "Writing my way\ninto my own shape."
     },
     "postLanguageSwitch": {
-      "url": "http://127.0.0.1:4321/en/blog/write-it-down/",
+      "url": "https://dbhds.cc.cd/en/blog/write-it-down/",
       "lang": "en",
       "h1": "Write It Down Before You Know Who You Are"
     },
@@ -386,7 +386,7 @@
         "display": "none",
         "expanded": "false"
       },
-      "navigatedTo": "http://127.0.0.1:4321/blog/"
+      "navigatedTo": "https://dbhds.cc.cd/blog/"
     },
     "firstTabTarget": {
       "text": "跳到正文",
