@@ -1,0 +1,113 @@
+---
+import ArrowIcon from './ArrowIcon.astro';
+import { routes, SITE, UI, type Lang, type Section } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  section: Section;
+  alternateHref: string;
+}
+
+const { lang, section, alternateHref } = Astro.props;
+const copy = UI[lang];
+const targetLang = lang === 'zh' ? 'en' : 'zh-CN';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="nav-shell">
+      <a
+        class="brand"
+        href={routes.home(lang)}
+        aria-label={lang === 'zh' ? 'DB·Hand 手记 — 返回首页' : 'DB·Hand — back to home'}
+      >
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">DB·Hand<span class="brand-dot">.</span><small>{lang === 'zh' ? '手记' : 'notes'}</small></span>
+      </a>
+
+      <nav class="nav-links" id="primary-nav" aria-label={copy.navAria}>
+        <a class:list={['nav-link', { 'is-active': section === 'home' }]} href={routes.home(lang)}>{copy.nav.home}</a>
+        <a class:list={['nav-link', { 'is-active': section === 'blog' || section === 'post' }]} href={routes.blog(lang)}>
+          {copy.nav.blog}
+        </a>
+        <a class:list={['nav-link', { 'is-active': section === 'about' }]} href={routes.about(lang)}>{copy.nav.about}</a>
+        <a
+          class="nav-link nav-link--github"
+          href={SITE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={lang === 'zh' ? '在 GitHub 查看 DB·Hand（新窗口打开）' : 'DB·Hand on GitHub (opens in a new tab)'}
+        >
+          {copy.nav.github}
+          <ArrowIcon variant="up-right" />
+        </a>
+      </nav>
+
+      <div class="nav-tools">
+        <a
+          class="lang-link"
+          href={alternateHref}
+          hreflang={targetLang}
+          lang={targetLang}
+          aria-label={copy.langSwitchAria}
+        >
+          {copy.langSwitch}
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label={copy.menuOpen}
+          data-label-open={copy.menuOpen}
+          data-label-close={copy.menuClose}
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('primary-nav');
+
+  if (toggle instanceof HTMLButtonElement && links) {
+    const labelOpen = toggle.dataset.labelOpen ?? 'Open navigation menu';
+    const labelClose = toggle.dataset.labelClose ?? 'Close navigation menu';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
+      links.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    links.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (!links.contains(target) && !toggle.contains(target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

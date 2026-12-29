@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../data/site';
+
+interface Props {
+  theme: 'coral' | 'ochre' | 'sage' | 'indigo';
+  issue: string;
+  lang: Lang;
+  wide?: boolean;
+}
+
+const { theme, issue, lang, wide = false } = Astro.props;
+---
+
+<div class:list={['post-cover', `theme-${theme}`, { 'post-cover--wide': wide }]} aria-hidden="true">
+  <span class="cover-label">DB·Hand / {lang === 'zh' ? '手记' : 'Notes'}</span>
+  <span class="cover-issue">No. {issue}</span>
+  <span class="cover-orbit cover-orbit--one"></span>
+  <span class="cover-orbit cover-orbit--two"></span>
+  <span class="cover-orb"></span>
+  <span class="cover-mark">{issue}</span>
+</div>

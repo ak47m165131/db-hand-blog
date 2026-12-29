@@ -1,0 +1,30 @@
+---
+interface Props {
+  variant?: 'right' | 'up-right' | 'left';
+  class?: string;
+}
+
+const { variant = 'right', class: className = '' } = Astro.props;
+const isDiagonal = variant === 'up-right';
+const isLeft = variant === 'left';
+const path = isDiagonal
+  ? 'M7 17 17 7M7 7h10v10'
+  : isLeft
+    ? 'M19 12H5m6-6-6 6 6 6'
+    : 'M5 12h14m-6-6 6 6-6 6';
+---
+
+<svg
+  class:list={['arrow-icon', className]}
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <path d={path} />
+</svg>

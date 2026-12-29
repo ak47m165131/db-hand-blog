@@ -1,0 +1,30 @@
+{
+  "name": "db-hand-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DB·Hand 的个人博客：关于学习、自由职业与日常思考的双语手记。",
+  "keywords": [
+    "astro",
+    "blog",
+    "personal-blog",
+    "bilingual",
+    "chinese",
+    "english"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^6.0.8"
+  }
+}

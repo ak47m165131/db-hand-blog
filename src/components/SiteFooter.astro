@@ -1,0 +1,45 @@
+---
+import { routes, SITE, UI, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = UI[lang].footer;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-mark" href={routes.home(lang)} aria-label="DB·Hand">DB·Hand<span>.</span></a>
+        <p class="footer-note">{copy.note}</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>{copy.browse}</h3>
+          <a href={routes.home(lang)}>{copy.home}</a>
+          <a href={routes.blog(lang)}>{copy.blog}</a>
+          <a href={routes.about(lang)}>{copy.about}</a>
+        </div>
+        <div class="footer-col">
+          <h3>{copy.find}</h3>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">{copy.github} ↗</a>
+          <a href={routes.rss(lang)}>{copy.rss} ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} DB·Hand</span>
+      <span>
+        {copy.built}
+        <a href={SITE.templateUrl} target="_blank" rel="noopener noreferrer">Atrom</a>
+      </span>
+      <a href="#top">{copy.top} ↑</a>
+    </div>
+  </div>
+</footer>

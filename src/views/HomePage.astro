@@ -1,0 +1,186 @@
+---
+import ArrowIcon from '../components/ArrowIcon.astro';
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, SITE, UI, type Lang } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+const featuredPosts = posts.slice(0, 4);
+const ui = UI[lang];
+
+const copy = {
+  zh: {
+    metaTitle: 'DB·Hand 手记 — 把想法，慢慢写成自己的样子',
+    badge: 'DB·Hand 的个人博客',
+    title1: '把想法，慢慢写成',
+    title2: '自己的样子。',
+    description: '你好，我是 DB·Hand。一个自由职业者，正在学习编程，也在这里练习把模糊的念头写清楚。',
+    primary: '开始阅读',
+    secondary: '认识我',
+    topicsLabel: '这里会写',
+    topics: ['学习笔记', '自由职业', '日常思考'],
+    avatarAlt: 'DB·Hand 的 GitHub 头像：一只白色小狗的插画',
+    captionSerif: 'two hands,',
+    captionSans: 'still learning.',
+    note: '一个有两只手，却还不知道怎么控制它们的人。目前正在考虑学一些简单的编程。',
+    noteLabel: 'GitHub 简介',
+    seal: ['正在学习', '编程'],
+    featuredEyebrow: '最近写下',
+    featuredTitle1: '新的想法，',
+    featuredTitle2: '先放在这里。',
+    allNotes: '查看全部文章',
+    manifestoEyebrow: '写在前面',
+    manifestoTitle1: '不急着成为谁，',
+    manifestoTitle2: '先把今天写清楚。',
+    manifestoText: '这个博客没有增长目标，也不打算教你成功。它只是一张长期使用的书桌：放学习笔记、自由职业的观察，还有那些还没想明白的问题。',
+    manifestoLink: '关于这个博客',
+    principles: [
+      { num: '01', title: '写具体的事', text: '少一点大词，多一点真实发生过的东西。' },
+      { num: '02', title: '允许不确定', text: '还没想明白，就承认还没想明白。' },
+      { num: '03', title: '边做边修订', text: '先写下来，再在时间里慢慢改。' },
+    ],
+  },
+  en: {
+    metaTitle: 'DB·Hand — Writing my way into my own shape',
+    badge: 'The personal blog of DB·Hand',
+    title1: 'Writing my way',
+    title2: 'into my own shape.',
+    description:
+      "Hi, I'm DB·Hand — a freelancer, a beginner in programming, and the person behind these notes. This is where I practise turning fuzzy thoughts into clear sentences.",
+    primary: 'Read the notes',
+    secondary: 'About me',
+    topicsLabel: 'I write about',
+    topics: ['Learning notes', 'Freelancing', 'Everyday thinking'],
+    avatarAlt: "DB·Hand's GitHub avatar: an illustration of a white dog",
+    captionSerif: 'two hands,',
+    captionSans: 'still learning.',
+    note: "A person who has two hands but doesn't know how to control them, currently considering learning some simple programming.",
+    noteLabel: 'GitHub bio',
+    seal: ['learning', 'in public'],
+    featuredEyebrow: 'Recent notes',
+    featuredTitle1: 'New thoughts,',
+    featuredTitle2: 'kept here first.',
+    allNotes: 'All notes',
+    manifestoEyebrow: 'A note before we begin',
+    manifestoTitle1: 'No rush to become someone.',
+    manifestoTitle2: "Let's write today down first.",
+    manifestoText:
+      "This blog has no growth target, and it isn't here to teach you how to succeed. It is a desk I plan to keep using: learning notes, observations on freelancing, and questions that are not ready for answers.",
+    manifestoLink: 'About this blog',
+    principles: [
+      { num: '01', title: 'Write about specifics', text: 'Fewer grand words, more of what actually happened.' },
+      { num: '02', title: 'Allow uncertainty', text: "If I haven't worked it out, I can say so." },
+      { num: '03', title: 'Revise as I go', text: 'Write it down first; let time do the editing.' },
+    ],
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={copy.metaTitle} description={SITE.description[lang]} section="home">
+  <section class="home-hero container">
+    <div class="hero-copy">
+      <p class="badge">{copy.badge}</p>
+      <h1 class="hero-title">{copy.title1}<br /><span class="serif">{copy.title2}</span></h1>
+      <p class="hero-lead">{copy.description}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={routes.blog(lang)}>{copy.primary}<ArrowIcon /></a>
+        <a class="btn btn-ghost" href={routes.about(lang)}>
+          <span class="btn-circle"><ArrowIcon /></span>{copy.secondary}
+        </a>
+      </div>
+
+      <ul class="hero-topics">
+        <li class="hero-topics-label">{copy.topicsLabel}</li>
+        {copy.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <figure class="hero-portrait">
+        <div class="portrait-head">
+          <span>{SITE.brand}</span>
+          <span>{SITE.location}</span>
+        </div>
+        <div class="portrait-frame">
+          <img
+            src={SITE.avatar}
+            alt={copy.avatarAlt}
+            width="460"
+            height="460"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <figcaption class="portrait-caption">
+          <span class="serif">{copy.captionSerif}</span>
+          <span>{copy.captionSans}</span>
+        </figcaption>
+      </figure>
+
+      <figure class="hero-note">
+        <p>{copy.note}</p>
+        <figcaption class="hero-note-label">{copy.noteLabel}</figcaption>
+      </figure>
+
+      <div class="hero-seal" aria-hidden="true">
+        <span>{copy.seal[0]}<br />{copy.seal[1]}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-featured container" aria-labelledby="featured-heading">
+    <header class="section-head">
+      <div>
+        <p class="eyebrow">{copy.featuredEyebrow}</p>
+        <h2 class="section-title" id="featured-heading">
+          {copy.featuredTitle1}<br /><span class="serif">{copy.featuredTitle2}</span>
+        </h2>
+      </div>
+      <a class="text-link" href={routes.blog(lang)}>{copy.allNotes}<ArrowIcon /></a>
+    </header>
+
+    {featuredPosts.length > 0 ? (
+      <div class="featured-grid">
+        {featuredPosts.map((post, index) => (
+          <PostCard post={post} lang={lang} variant={index === 0 ? 'lead' : 'compact'} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty-state">{ui.emptyPosts}</p>
+    )}
+  </section>
+
+  <section class="home-manifesto container" aria-labelledby="manifesto-heading">
+    <div class="manifesto-panel">
+      <div class="manifesto-copy">
+        <p class="eyebrow">{copy.manifestoEyebrow}</p>
+        <h2 class="manifesto-title" id="manifesto-heading">
+          {copy.manifestoTitle1}<br /><span class="serif">{copy.manifestoTitle2}</span>
+        </h2>
+        <p class="manifesto-text">{copy.manifestoText}</p>
+        <a class="text-link" href={routes.about(lang)}>{copy.manifestoLink}<ArrowIcon /></a>
+      </div>
+
+      <ol class="manifesto-list">
+        {copy.principles.map((item) => (
+          <li class="manifesto-item">
+            <span class="manifesto-num">{item.num}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

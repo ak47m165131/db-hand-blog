@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { alternatePath, type Lang, type Section } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  section?: Section;
+  slug?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  lang,
+  title,
+  description,
+  section = 'home',
+  slug,
+  image,
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const alternateHref = alternatePath(lang, section, slug);
+---
+
+<!DOCTYPE html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      lang={lang}
+      image={image}
+      type={type}
+      noindex={noindex}
+      alternateHref={alternateHref}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+    <SiteHeader lang={lang} section={section} alternateHref={alternateHref} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>

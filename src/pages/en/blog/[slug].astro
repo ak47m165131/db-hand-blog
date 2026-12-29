@@ -1,0 +1,22 @@
+---
+import PostPage from '../../../views/PostPage.astro';
+import { getPosts, postSlug, type Post } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post, posts },
+  }));
+}
+
+interface Props {
+  post: Post;
+  posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+---
+
+<PostPage post={post} posts={posts} lang="en" />

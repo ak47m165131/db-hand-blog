@@ -1,0 +1,204 @@
+---
+import { render } from 'astro:content';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import PostCover from '../components/PostCover.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryLabels, routes, SITE, UI, type Lang } from '../data/site';
+import { formatDate, postSlug, readingMinutes, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+  posts: Post[];
+}
+
+const { post, lang, posts } = Astro.props;
+const { Content } = await render(post);
+const ui = UI[lang];
+const minutes = readingMinutes(post);
+const slug = postSlug(post);
+const category = categoryLabels[lang][post.data.category];
+const index = posts.findIndex((item) => postSlug(item) === slug);
+const newer = index > 0 ? posts[index - 1] : undefined;
+const older = index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined;
+const published = formatDate(post.data.pubDate, lang);
+const metaTitle = lang === 'zh' ? `${post.data.title} — DB·Hand 手记` : `${post.data.title} — DB·Hand`;
+const base = Astro.site ?? new URL(SITE.defaultUrl);
+const postUrl = new URL(routes.post(lang, slug), base).toString();
+const imageUrl = new URL('/images/og-default.png', base).toString();
+
+const copy = {
+  zh: {
+    breadcrumbAria: '面包屑导航',
+    home: '首页',
+    blog: '文章',
+    role: '自由职业者 · 编程初学者',
+    bio: '一个自由职业者，正在学习编程，也在这里练习把想法写清楚。',
+    aboutLink: '关于我',
+    authorCardAria: '作者信息',
+    navAria: '上一篇与下一篇文章',
+    backToAll: '回到全部文章',
+  },
+  en: {
+    breadcrumbAria: 'Breadcrumb',
+    home: 'Home',
+    blog: 'Writing',
+    role: 'Freelancer · Beginner in programming',
+    bio: 'A freelancer learning to code, and practising how to put thoughts into words.',
+    aboutLink: 'About me',
+    authorCardAria: 'About the author',
+    navAria: 'Previous and next notes',
+    backToAll: 'Back to all notes',
+  },
+}[lang];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: SITE.github,
+  },
+  image: imageUrl,
+  url: postUrl,
+  mainEntityOfPage: postUrl,
+  keywords: post.data.tags.join(', '),
+  isPartOf: {
+    '@type': 'Blog',
+    name: SITE.name,
+    url: base.toString(),
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={metaTitle}
+  description={post.data.description}
+  section="post"
+  slug={slug}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <article class="post">
+    <header class="post-header container">
+      <nav class="breadcrumbs" aria-label={copy.breadcrumbAria}>
+        <a href={routes.home(lang)}>{copy.home}</a>
+        <span aria-hidden="true">/</span>
+        <a href={routes.blog(lang)}>{copy.blog}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{category}</span>
+      </nav>
+
+      <div class="post-kicker">
+        <span class="post-category">{category}</span>
+        <span aria-hidden="true">·</span>
+        <span>No. {post.data.issue}</span>
+      </div>
+
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="post-description">{post.data.description}</p>
+
+      <div class="post-byline">
+        <img src={SITE.avatar} alt="" width="42" height="42" />
+        <div class="post-byline-text">
+          <span class="post-byline-name">{SITE.author}</span>
+          <span>
+            <time datetime={post.data.pubDate.toISOString()}>{published}</time>
+            <span aria-hidden="true"> · </span>
+            {ui.minRead(minutes)}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="post-cover-wrap container-wide">
+      <PostCover theme={post.data.coverTheme} issue={post.data.issue} lang={lang} wide />
+    </div>
+
+    <div class="post-content container">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {post.data.tags.length > 0 && (
+        <div class="post-tags" aria-label={ui.tagsLabel}>
+          {post.data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
+        </div>
+      )}
+
+      <aside class="author-card" aria-label={copy.authorCardAria}>
+        <img src={SITE.avatar} alt="" width="68" height="68" />
+        <div class="author-card-text">
+          <p class="author-card-name">{SITE.author}</p>
+          <p class="author-card-role">{copy.role}</p>
+          <p class="author-card-bio">{copy.bio}</p>
+        </div>
+        <a class="btn btn-ghost author-card-link" href={routes.about(lang)}>
+          {copy.aboutLink}<ArrowIcon />
+        </a>
+      </aside>
+
+      <nav class="post-nav" aria-label={copy.navAria}>
+        {older ? (
+          <a class="post-nav-link" href={routes.post(lang, postSlug(older))}>
+            <span class="post-nav-label">← {ui.prev}</span>
+            <span class="post-nav-title">{older.data.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-link post-nav-link--all" href={routes.blog(lang)}>
+            <span class="post-nav-label">{ui.allPosts}</span>
+            <span class="post-nav-title">{copy.backToAll}</span>
+          </a>
+        )}
+
+        {newer ? (
+          <a class="post-nav-link post-nav-link--next" href={routes.post(lang, postSlug(newer))}>
+            <span class="post-nav-label">{ui.next} →</span>
+            <span class="post-nav-title">{newer.data.title}</span>
+          </a>
+        ) : (
+          <a class="post-nav-link post-nav-link--next post-nav-link--all" href={routes.blog(lang)}>
+            <span class="post-nav-label">{ui.allPosts}</span>
+            <span class="post-nav-title">{copy.backToAll}</span>
+          </a>
+        )}
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('reading-progress-bar');
+  const article = document.querySelector<HTMLElement>('.post');
+
+  if (bar && article) {
+    let ticking = false;
+
+    const update = () => {
+      const rect = article.getBoundingClientRect();
+      const scrollable = article.offsetHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 1;
+      bar.style.width = `${(progress * 100).toFixed(2)}%`;
+      ticking = false;
+    };
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    update();
+  }
+</script>

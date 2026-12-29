@@ -1,0 +1,111 @@
+---
+import PostCard from '../components/PostCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORY_ORDER, categoryLabels, UI, type Lang } from '../data/site';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+const ui = UI[lang];
+const categories = CATEGORY_ORDER.map((category) => ({
+  id: category,
+  label: categoryLabels[lang][category],
+  count: posts.filter((post) => post.data.category === category).length,
+})).filter((category) => category.count > 0);
+
+const copy = {
+  zh: {
+    metaTitle: '文章 — DB·Hand 手记',
+    badge: '文章 / Writing',
+    title1: '把过程，',
+    title2: '留在这里。',
+    description: '学习、工作与日常的观察。它们不一定正确，也不一定完整，但都是此刻认真写下的想法。',
+    one: '共 1 篇',
+    other: (count: number) => `共 ${count} 篇`,
+  },
+  en: {
+    metaTitle: 'Writing — DB·Hand',
+    badge: 'Writing',
+    title1: 'Notes from',
+    title2: 'the making.',
+    description:
+      'Observations on learning, work, and ordinary days. They may not be complete or right, but each one is an attempt to think things through.',
+    one: '1 note',
+    other: (count: number) => `${count} notes`,
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={copy.metaTitle} description={copy.description} section="blog">
+  <section class="page-hero container">
+    <p class="badge">{copy.badge}</p>
+    <h1 class="page-title">{copy.title1}<br /><span class="serif">{copy.title2}</span></h1>
+    <p class="page-lead">{copy.description}</p>
+  </section>
+
+  <section class="blog-list-section container" aria-label={lang === 'zh' ? '文章列表' : 'List of notes'}>
+    <div class="blog-toolbar">
+      <div class="filter-group" role="group" aria-label={ui.filterLabel}>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+          {ui.all}<span class="filter-count">{posts.length}</span>
+        </button>
+        {categories.map((category) => (
+          <button type="button" class="filter-btn" data-filter={category.id} aria-pressed="false">
+            {category.label}<span class="filter-count">{category.count}</span>
+          </button>
+        ))}
+      </div>
+      <p
+        class="blog-count"
+        id="blog-count"
+        data-one={copy.one}
+        data-other={copy.other(posts.length)}
+        aria-live="polite"
+      >
+        {posts.length === 1 ? copy.one : copy.other(posts.length)}
+      </p>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="posts-grid" id="posts-grid">
+        {posts.map((post) => <PostCard post={post} lang={lang} />)}
+      </div>
+    ) : (
+      <p class="empty-state">{ui.emptyPosts}</p>
+    )}
+
+    <p class="empty-state" id="blog-empty" hidden>{ui.emptyCategory}</p>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#posts-grid .post-card'));
+  const countEl = document.getElementById('blog-count');
+  const emptyEl = document.getElementById('blog-empty');
+
+  if (buttons.length > 0 && cards.length > 0) {
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        let visible = 0;
+
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        cards.forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = visible === 1 ? (countEl.dataset.one ?? '') : (countEl.dataset.other ?? '');
+        }
+        if (emptyEl) emptyEl.hidden = visible !== 0;
+      });
+    });
+  }
+</script>

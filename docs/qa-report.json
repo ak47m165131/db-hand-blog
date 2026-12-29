@@ -1,0 +1,623 @@
+{
+  "desktop": [
+    {
+      "route": "/",
+      "name": "home-zh",
+      "status": 200,
+      "title": "DB·Hand 手记 — 把想法，慢慢写成自己的样子",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n\nDB·Hand 的个人博客\n\n把想法，慢慢写成\n自己的样子。\n\n你好，我是 DB·Hand。一个自由职业者，正在学习编程，也在这里练习把模糊的念头写清楚。\n\n开",
+      "errors": []
+    },
+    {
+      "route": "/en/",
+      "name": "home-en",
+      "status": 200,
+      "title": "DB·Hand — Writing my way into my own shape",
+      "lang": "en",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\nnotes\nHome\nWriting\nAbout\nGitHub\n中文\n\nThe personal blog of DB·Hand\n\nWriting my way\ninto my own",
+      "errors": []
+    },
+    {
+      "route": "/blog/",
+      "name": "blog-zh",
+      "status": 200,
+      "title": "文章 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n\n文章 / Writing\n\n把过程，\n留在这里。\n\n学习、工作与日常的观察。它们不一定正确，也不一定完整，但都是此刻认真写下的想法。\n\n全部\n4\n思考\n1\n学习",
+      "errors": []
+    },
+    {
+      "route": "/en/blog/",
+      "name": "blog-en",
+      "status": 200,
+      "title": "Writing — DB·Hand",
+      "lang": "en",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\nnotes\nHome\nWriting\nAbout\nGitHub\n中文\n\nWriting\n\nNotes from\nthe making.\n\nObservations on learnin",
+      "errors": []
+    },
+    {
+      "route": "/about/",
+      "name": "about-zh",
+      "status": 200,
+      "title": "关于 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n\n关于 / About\n\n你好，我是\nDB·Hand。\n\n一个正在学习编程的自由职业者。想做的事很多，能掌控的还不多，所以决定先把过程写下来。\n\n在 GitHub",
+      "errors": []
+    },
+    {
+      "route": "/en/about/",
+      "name": "about-en",
+      "status": 200,
+      "title": "About — DB·Hand",
+      "lang": "en",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\nnotes\nHome\nWriting\nAbout\nGitHub\n中文\n\nAbout\n\nHi, I'm\nDB·Hand.\n\nA freelancer learning to code. ",
+      "errors": []
+    },
+    {
+      "route": "/blog/write-it-down/",
+      "name": "post-zh",
+      "status": 200,
+      "title": "先写下来，再慢慢成为自己 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n首页\n/\n文章\n/\n思考\n思考\n·\nNO. 01\n先写下来，再慢慢成为自己\n\n为什么我要开这个博客：不是因为已经想清楚，而是因为想把还没想清楚的部分，也诚实地记下",
+      "errors": []
+    },
+    {
+      "route": "/en/blog/write-it-down/",
+      "name": "post-en",
+      "status": 200,
+      "title": "Write It Down Before You Know Who You Are — DB·Hand",
+      "lang": "en",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\nnotes\nHome\nWriting\nAbout\nGitHub\n中文\nHome\n/\nWriting\n/\nNotes\nNOTES\n·\nNO. 01\nWrite It Down Befor",
+      "errors": []
+    },
+    {
+      "route": "/blog/learning-to-code/",
+      "name": "post-learning-zh",
+      "status": 200,
+      "title": "一个编程初学者的路线图 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n首页\n/\n文章\n/\n学习\n学习\n·\nNO. 02\n一个编程初学者的路线图\n\n如果要从零开始学编程，我会先学什么、怎么学，以及如何判断自己是否真的懂了。\n\nDB·H",
+      "errors": []
+    },
+    {
+      "route": "/blog/freelance-systems/",
+      "name": "post-freelance-zh",
+      "status": 200,
+      "title": "自由职业，是给自己搭一套小系统 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n首页\n/\n文章\n/\n工作\n工作\n·\nNO. 03\n自由职业，是给自己搭一套小系统\n\n自由不是没有结构，而是自己设计结构。关于时间、沟通和精力的三条小原则。\n\nDB",
+      "errors": []
+    },
+    {
+      "route": "/blog/how-this-blog-was-built/",
+      "name": "post-built-zh",
+      "status": 200,
+      "title": "这个博客是怎么搭起来的 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n首页\n/\n文章\n/\n构建\n构建\n·\nNO. 04\n这个博客是怎么搭起来的\n\n一份施工记录：从 Atrom 模板到 Astro 个人博客，哪些保留了，哪些被重新做了",
+      "errors": []
+    },
+    {
+      "route": "/en/blog/how-this-blog-was-built/",
+      "name": "post-built-en",
+      "status": 200,
+      "title": "How This Blog Was Built — DB·Hand",
+      "lang": "en",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\nnotes\nHome\nWriting\nAbout\nGitHub\n中文\nHome\n/\nWriting\n/\nBuilding\nBUILDING\n·\nNO. 04\nHow This Blog",
+      "errors": []
+    },
+    {
+      "route": "/missing-page/",
+      "name": "404",
+      "status": 404,
+      "title": "页面不在这里 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\n手记\n首页\n文章\n关于\nGitHub\nEN\n\n404\n\n走错了一点路\n\n这一页，\n还没写出来。\n\n你访问的地址不存在，或者它已经搬走了。不如从首页重新开始。\n\n回到首页\n读读文章\n\nThis page do",
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "route": "/rss.xml",
+      "name": "rss-zh",
+      "status": 200,
+      "title": "",
+      "lang": "",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "This XML file does not appear to have any style information associated with it. The document tree is shown below.\n\n<rss ",
+      "errors": []
+    },
+    {
+      "route": "/en/rss.xml",
+      "name": "rss-en",
+      "status": 200,
+      "title": "",
+      "lang": "",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "This XML file does not appear to have any style information associated with it. The document tree is shown below.\n\n<rss ",
+      "errors": []
+    },
+    {
+      "route": "/robots.txt",
+      "name": "robots",
+      "status": 200,
+      "title": "",
+      "lang": "",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "User-agent: *\nAllow: /\n\nSitemap: https://db-hand-blog.vercel.app/sitemap-index.xml\n",
+      "errors": []
+    },
+    {
+      "route": "/sitemap-index.xml",
+      "name": "sitemap-index",
+      "status": 200,
+      "title": "",
+      "lang": "",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "This XML file does not appear to have any style information associated with it. The document tree is shown below.\n\n<site",
+      "errors": []
+    }
+  ],
+  "mobile": [
+    {
+      "route": "/",
+      "name": "home-zh",
+      "status": 200,
+      "title": "DB·Hand 手记 — 把想法，慢慢写成自己的样子",
+      "lang": "zh-CN",
+      "scrollWidth": 391,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n\nDB·Hand 的个人博客\n\n把想法，慢慢写成\n自己的样子。\n\n你好，我是 DB·Hand。一个自由职业者，正在学习编程，也在这里练习把模糊的念头写清楚。\n\n开始阅读\n认识我\n这里会写\n学习笔记\n自",
+      "errors": []
+    },
+    {
+      "route": "/en/",
+      "name": "home-en",
+      "status": 200,
+      "title": "DB·Hand — Writing my way into my own shape",
+      "lang": "en",
+      "scrollWidth": 391,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\n中文\n\nThe personal blog of DB·Hand\n\nWriting my way\ninto my own shape.\n\nHi, I'm DB·Hand — a fre",
+      "errors": []
+    },
+    {
+      "route": "/blog/",
+      "name": "blog-zh",
+      "status": 200,
+      "title": "文章 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n\n文章 / Writing\n\n把过程，\n留在这里。\n\n学习、工作与日常的观察。它们不一定正确，也不一定完整，但都是此刻认真写下的想法。\n\n全部\n4\n思考\n1\n学习\n1\n工作\n1\n构建\n1\n\n共 4 篇",
+      "errors": []
+    },
+    {
+      "route": "/about/",
+      "name": "about-zh",
+      "status": 200,
+      "title": "关于 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n\n关于 / About\n\n你好，我是\nDB·Hand。\n\n一个正在学习编程的自由职业者。想做的事很多，能掌控的还不多，所以决定先把过程写下来。\n\n在 GitHub 找到我\n读读文章\nGITHUB 名片",
+      "errors": []
+    },
+    {
+      "route": "/blog/write-it-down/",
+      "name": "post-zh",
+      "status": 200,
+      "title": "先写下来，再慢慢成为自己 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n首页\n/\n文章\n/\n思考\n思考\n·\nNO. 01\n先写下来，再慢慢成为自己\n\n为什么我要开这个博客：不是因为已经想清楚，而是因为想把还没想清楚的部分，也诚实地记下来。\n\nDB·Hand\n2026年12",
+      "errors": []
+    },
+    {
+      "route": "/en/blog/write-it-down/",
+      "name": "post-en",
+      "status": 200,
+      "title": "Write It Down Before You Know Who You Are — DB·Hand",
+      "lang": "en",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "Skip to content\nH\nDB·Hand\n.\n中文\nHome\n/\nWriting\n/\nNotes\nNOTES\n·\nNO. 01\nWrite It Down Before You Know Who You Are\n\nWhy I st",
+      "errors": []
+    },
+    {
+      "route": "/missing-page/",
+      "name": "404",
+      "status": 404,
+      "title": "页面不在这里 — DB·Hand 手记",
+      "lang": "zh-CN",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflowX": false,
+      "brokenImages": [],
+      "hiddenOverflow": [],
+      "bodyText": "跳到正文\nH\nDB·Hand\n.\nEN\n\n404\n\n走错了一点路\n\n这一页，\n还没写出来。\n\n你访问的地址不存在，或者它已经搬走了。不如从首页重新开始。\n\n回到首页\n读读文章\n\nThis page does not exist. Go to",
+      "errors": [
+        "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "interactions": {
+    "homeLanguageSwitch": {
+      "url": "http://127.0.0.1:4321/en/",
+      "lang": "en",
+      "h1": "Writing my way\ninto my own shape."
+    },
+    "postLanguageSwitch": {
+      "url": "http://127.0.0.1:4321/en/blog/write-it-down/",
+      "lang": "en",
+      "h1": "Write It Down Before You Know Who You Are"
+    },
+    "filterLearning": {
+      "visibleCards": 1,
+      "count": "共 1 篇",
+      "titles": [
+        "一个编程初学者的路线图"
+      ],
+      "pressed": "学习\n1"
+    },
+    "filterAll": {
+      "visibleCards": 4,
+      "count": "共 4 篇"
+    },
+    "readingProgress": {
+      "width": "100%",
+      "previewText": "首页\n/\n文章\n/\n思考\n思考\n·\nNO. 01\n先写下来，再慢慢成为自己\n\n为什么我要开这个博客：不是因为已经想清楚，"
+    },
+    "mobileMenu": {
+      "closedDisplay": "none",
+      "openState": {
+        "display": "flex",
+        "expanded": "true",
+        "items": [
+          "首页",
+          "文章",
+          "关于",
+          "GitHub"
+        ]
+      },
+      "escapeState": {
+        "display": "none",
+        "expanded": "false"
+      },
+      "navigatedTo": "http://127.0.0.1:4321/blog/"
+    },
+    "firstTabTarget": {
+      "text": "跳到正文",
+      "className": "skip-link"
+    }
+  },
+  "errors": [],
+  "responsive": [
+    {
+      "width": 1920,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/en/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/blog/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/en/blog/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/about/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/en/about/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1920,
+      "route": "/en/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 1920,
+      "innerWidth": 1920
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/en/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/blog/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/en/blog/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/about/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/en/about/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 1024,
+      "route": "/en/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/en/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/blog/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/en/blog/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/about/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/en/about/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 768,
+      "route": "/en/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 768,
+      "innerWidth": 768
+    },
+    {
+      "width": 360,
+      "route": "/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/en/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/blog/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/en/blog/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/about/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/en/about/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    },
+    {
+      "width": 360,
+      "route": "/en/blog/write-it-down/",
+      "overflowX": false,
+      "scrollWidth": 360,
+      "innerWidth": 360
+    }
+  ]
+}

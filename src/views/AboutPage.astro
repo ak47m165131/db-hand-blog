@@ -1,0 +1,209 @@
+---
+import ArrowIcon from '../components/ArrowIcon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, SITE, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  zh: {
+    metaTitle: '关于 — DB·Hand 手记',
+    metaDescription: '关于 DB·Hand：一个正在学习编程的自由职业者，以及这个博客为什么存在。',
+    badge: '关于 / About',
+    title1: '你好，我是',
+    title2: 'DB·Hand。',
+    description: '一个正在学习编程的自由职业者。想做的事很多，能掌控的还不多，所以决定先把过程写下来。',
+    githubCta: '在 GitHub 找到我',
+    blogCta: '读读文章',
+    cardLabel: 'GitHub 名片',
+    avatarAlt: 'DB·Hand 的 GitHub 头像：一只白色小狗的插画',
+    facts: [
+      { label: '账号', value: '@ak47m165131' },
+      { label: '状态', value: 'Freelancing' },
+      { label: '坐标', value: 'Japan / Singapore' },
+      { label: '正在', value: '学习一些简单的编程' },
+      { label: '这里写', value: '学习 · 工作 · 日常' },
+    ],
+    chapters: [
+      {
+        label: '01 / 关于我',
+        title: '先从一句自我介绍开始。',
+        paragraphs: [
+          '我的 GitHub 简介写着：“A person who has two hands but doesn\'t know how to control them, currently considering learning some simple programming.” 翻成中文，大概是：一个有两只手，却还不知道怎么控制它们的人，目前正在考虑学一些简单的编程。',
+          '听起来像玩笑，但也很接近我现在的状态：想做的事很多，真正能掌控的还很少；对世界有好奇，也常常不确定下一步该放在哪里。',
+          '我的 GitHub 账号叫 ak47m165131，显示名是 DB·Hand。资料里，我的身份是 Freelancing，坐标写着 Japan / Singapore。至于更完整的故事，我想留到以后慢慢写。',
+        ],
+      },
+      {
+        label: '02 / 这个博客',
+        title: '一张长期使用的书桌。',
+        paragraphs: [
+          '这个博客不打算追热点，也没有明确的更新频率。它是一张长期使用的书桌，上面放着三类东西：学习编程的笔记、自由职业的观察，以及一些关于日常的思考。',
+          '我希望这里的文字尽量具体、诚实。写错了，就回来修改；想不明白，就直接说还没想明白。',
+          '网站使用 Astro 构建，代码保存在 GitHub，由 Vercel 托管。视觉起点是 webvs2 的 astro-art-template，但模板里的演示内容已经被全部替换。',
+        ],
+      },
+    ],
+    now: {
+      label: '03 / 正在做的事',
+      title: '三件慢慢来的事。',
+      intro: '没有截止日期，也不追求进度条。下面是我现在愿意持续投入的三件事。',
+      items: [
+        { title: '学习编程', text: '从最基础的概念开始，一点一点把想法做成能运行的东西。' },
+        { title: '自由职业', text: '练习安排时间、沟通和交付，也练习在该停下来的时候停下来。' },
+        { title: '持续写作', text: '把过程留下来。先写，再改，不急着给它一个漂亮的结论。' },
+      ],
+    },
+    find: {
+      label: '04 / 找到我',
+      title: '网上见面。',
+      paragraphs: [
+        '目前公开留下的足迹不多，GitHub 是最可靠能找到我的地方。代码、项目，以及这个博客的后续修改都会放在那里。',
+        '如果你也在学习新东西，或者只是想打个招呼，欢迎到 GitHub 找我。',
+      ],
+      linkLabel: 'github.com/ak47m165131',
+    },
+  },
+  en: {
+    metaTitle: 'About — DB·Hand',
+    metaDescription: 'About DB·Hand: a freelancer learning to code, and why this blog exists.',
+    badge: 'About',
+    title1: "Hi, I'm",
+    title2: 'DB·Hand.',
+    description:
+      'A freelancer learning to code. There are many things I want to do and not many I can control yet, so I decided to write the process down first.',
+    githubCta: 'Find me on GitHub',
+    blogCta: 'Read the notes',
+    cardLabel: 'GitHub card',
+    avatarAlt: "DB·Hand's GitHub avatar: an illustration of a white dog",
+    facts: [
+      { label: 'Account', value: '@ak47m165131' },
+      { label: 'Status', value: 'Freelancing' },
+      { label: 'Based in', value: 'Japan / Singapore' },
+      { label: 'Now', value: 'Learning some simple programming' },
+      { label: 'Written here', value: 'Learning · Work · Everyday' },
+    ],
+    chapters: [
+      {
+        label: '01 / About me',
+        title: 'Starting with one line of introduction.',
+        paragraphs: [
+          `My GitHub bio reads: “A person who has two hands but doesn't know how to control them, currently considering learning some simple programming.”`,
+          'It sounds like a joke, but it comes close to where I am right now: plenty of things I want to do, very little I can control with confidence, a lot of curiosity, and a frequent uncertainty about where the next step should go.',
+          'My GitHub account is ak47m165131, displayed as DB·Hand. My profile lists my role as Freelancing and my location as Japan / Singapore. As for the longer story, I would rather write it slowly from here.',
+        ],
+      },
+      {
+        label: '02 / This blog',
+        title: 'A desk I plan to keep using.',
+        paragraphs: [
+          "This blog isn't chasing trends, and it doesn't have a publishing schedule. It is a desk I plan to keep using, with three kinds of things on it: notes on learning to code, observations on freelancing, and thoughts about ordinary days.",
+          "I want the writing here to be specific and honest. If I get something wrong, I will come back and change it; if I haven't figured something out, I will say so.",
+          "The site is built with Astro, the code lives on GitHub, and it is hosted on Vercel. Its visual starting point was webvs2's astro-art-template, but every piece of demo content has been replaced.",
+        ],
+      },
+    ],
+    now: {
+      label: '03 / What I am doing',
+      title: 'Three things I am taking slowly.',
+      intro: 'No deadlines, no progress bar. These are the three things I am willing to keep showing up for right now.',
+      items: [
+        { title: 'Learning to code', text: 'Starting from the basics and turning one idea at a time into something that runs.' },
+        { title: 'Freelancing', text: 'Practising how to plan time, communicate, deliver — and how to stop when it is time to stop.' },
+        { title: 'Writing regularly', text: "Keeping a record of the process. Write first, revise later, and don't rush towards a tidy conclusion." },
+      ],
+    },
+    find: {
+      label: '04 / Find me',
+      title: 'Meeting online.',
+      paragraphs: [
+        'There is not much of a public trail yet, and GitHub is the most reliable place to find me. Code, projects, and future changes to this blog will live there.',
+        'If you are learning something new too, or just want to say hello, feel free to find me on GitHub.',
+      ],
+      linkLabel: 'github.com/ak47m165131',
+    },
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} title={copy.metaTitle} description={copy.metaDescription} section="about">
+  <section class="about-hero container">
+    <div>
+      <p class="badge">{copy.badge}</p>
+      <h1 class="page-title">{copy.title1}<br /><span class="serif">{copy.title2}</span></h1>
+      <p class="page-lead">{copy.description}</p>
+
+      <div class="about-actions">
+        <a class="btn btn-primary" href={SITE.github} target="_blank" rel="noopener noreferrer">
+          {copy.githubCta}<ArrowIcon variant="up-right" />
+        </a>
+        <a class="btn btn-ghost" href={routes.blog(lang)}>
+          <span class="btn-circle"><ArrowIcon /></span>{copy.blogCta}
+        </a>
+      </div>
+    </div>
+
+    <aside class="profile-card" aria-label={copy.cardLabel}>
+      <span class="profile-label">{copy.cardLabel}</span>
+      <div class="profile-head">
+        <img class="profile-avatar" src={SITE.avatar} alt={copy.avatarAlt} width="72" height="72" />
+        <div>
+          <p class="profile-name">{SITE.brand}</p>
+          <a class="profile-handle" href={SITE.github} target="_blank" rel="noopener noreferrer">@{SITE.login} ↗</a>
+        </div>
+      </div>
+      <dl class="profile-facts">
+        {copy.facts.map((fact) => (
+          <div class="profile-fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  </section>
+
+  <div class="about-story container">
+    {copy.chapters.map((chapter) => (
+      <section class="about-chapter">
+        <p class="chapter-label">{chapter.label}</p>
+        <div class="chapter-content">
+          <h2 class="chapter-title">{chapter.title}</h2>
+          {chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </section>
+    ))}
+
+    <section class="about-chapter">
+      <p class="chapter-label">{copy.now.label}</p>
+      <div class="chapter-content">
+        <h2 class="chapter-title">{copy.now.title}</h2>
+        <p>{copy.now.intro}</p>
+        <div class="now-list">
+          {copy.now.items.map((item, index) => (
+            <article class="now-card">
+              <span class="index">0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-chapter">
+      <p class="chapter-label">{copy.find.label}</p>
+      <div class="chapter-content">
+        <h2 class="chapter-title">{copy.find.title}</h2>
+        {copy.find.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="text-link" href={SITE.github} target="_blank" rel="noopener noreferrer">
+          {copy.find.linkLabel}<ArrowIcon variant="up-right" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
