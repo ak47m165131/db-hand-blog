@@ -5,7 +5,7 @@ const productionUrl =
   process.env.SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://db-hand-blog.vercel.app');
+    : 'https://dbhds.cc.cd');
 
 export default defineConfig({
   site: productionUrl,

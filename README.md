@@ -6,7 +6,7 @@
 
 - 中文站点：`/`
 - 英文站点：`/en/`
-- 在线站点：<https://db-hand-blog.vercel.app/>
+- 在线站点：<https://dbhds.cc.cd/>（备用地址：<https://db-hand-blog.vercel.app/>）
 - GitHub 仓库：<https://github.com/ak47m165131/db-hand-blog>
 
 ## 预览
@@ -92,7 +92,7 @@ tags: ["标签一", "标签二"]
 - Output Directory：`dist`
 - Node.js：24.x（见 `.nvmrc`）
 
-站点地址默认取 `VERCEL_PROJECT_PRODUCTION_URL`；绑定自定义域名后，可在 Vercel 项目的环境变量中设置 `SITE_URL=https://你的域名`，用于 canonical、RSS 与 sitemap。修改后需要重新部署。
+自定义域名为 `dbhds.cc.cd`（DNSHE 的 CNAME 记录 `@ → cname.vercel-dns.com`）。站点地址优先读取 Vercel 环境变量 `SITE_URL`，未设置时读取 `VERCEL_PROJECT_PRODUCTION_URL`，用于 canonical、RSS 与 sitemap。修改环境变量后需要重新部署。
 
 ## 目录结构
 

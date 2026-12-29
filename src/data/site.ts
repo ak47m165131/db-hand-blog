@@ -10,7 +10,7 @@ export const SITE = {
   repoUrl: 'https://github.com/ak47m165131/db-hand-blog',
   templateUrl: 'https://github.com/webvs2/astro-art-template',
   avatar: '/images/db-hand-avatar.jpg',
-  defaultUrl: 'https://db-hand-blog.vercel.app',
+  defaultUrl: 'https://dbhds.cc.cd',
   location: 'Japan / Singapore',
   company: 'Freelancing',
   tagline: {
